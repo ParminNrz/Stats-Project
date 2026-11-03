@@ -106,3 +106,5 @@ Additional sample exclusions may affect the interpretation of weighted estimates
 - `reports/tables/` — Exported descriptive-statistics tables.
 
 Future phases may include formal statistical inference and regression analysis with appropriate treatment of the NHANES sampling design.
+
+https://github.com/ParminNrz/Stats-Project
