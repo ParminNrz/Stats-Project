@@ -2,83 +2,108 @@
 
 ## 1. Project Information
 
-**Project Title:** Cigarette Smoking and Sleep Patterns Among U.S. Adults - Whether smoking status and sleep duration are statistically related
+**Project Title:** Cigarette Smoking and Sleep Patterns Among U.S. Adults
 
-**Project Path:** Path A — NHANES 2021–2023
+**Project Path:** Path A — NHANES August 2021–August 2023
 
 **Data Source:** National Health and Nutrition Examination Survey (NHANES), conducted by the CDC's National Center for Health Statistics (NCHS).
 
-**Study Period:** August 2021 – August 2023
+**Study Period:** August 2021–August 2023
 
-**Selected Data Files:**
-- `DEMO_L.xpt` — Demographic information
-- `SMQ_L.xpt` — Smoking questionnaire
-- `SLQ_L.xpt` — Sleep questionnaire
+**Project Status:** Phase 1 — Descriptive analysis completed
 
-**Participant Identifier:** `SEQN`
+**Primary Research Question:** Do current cigarette smokers report different average weekday sleep durations than adults who do not currently smoke?
 
-**Project Status:** Phase 1 — Initial study definition
+**Unit of Observation:** Individual NHANES participant, identified by `SEQN`.
+
+### Data Files
+
+Five NHANES datasets were downloaded and examined:
+
+| Dataset | Description | Phase 1 Use |
+|---|---|---|
+| `DEMO_L.xpt` | Demographic information and survey weights | Primary analysis |
+| `SMQ_L.xpt` | Cigarette smoking questionnaire | Primary analysis |
+| `SLQ_L.xpt` | Sleep questionnaire | Primary analysis |
+| `SMQFAM_L.xpt` | Household smoking questionnaire | Exploratory review |
+| `SMQRTU_L.xpt` | Recent tobacco-use questionnaire | Exploratory review |
+
+The primary analytical dataset was constructed by merging `DEMO_L`, `SMQ_L`, and `SLQ_L` using `SEQN`.
+
+The original datasets were preserved without modification.
 
 ## 2. Research Questions
 
 ### Primary Research Question
 
-Is current cigarette smoking associated with differences in usual sleep duration among U.S. adults aged 20 years and above?
+Is current cigarette smoking associated with differences in usual weekday or workday sleep duration among U.S. adults aged 20 years and older?
+
+The Phase 1 analysis compares current smokers with non-current smokers, combining former smokers and never-established smokers into the latter group.
 
 ### Secondary Research Questions
 
-1. Among current smokers, is cigarette consumption per smoking day, associated with weekday sleep duration?
-2. Do current smokers and nonsmokers differ in their usual sleep and wake times?
-3. Does the association between smoking status and sleep duration vary across age groups or between sexes?
+The broader project may investigate:
 
-### Type of Research Question
+1. Whether cigarette consumption per smoking day is associated with weekday sleep duration among current smokers.
+2. Whether current smokers and non-current smokers differ in their usual sleep and wake times.
+3. Whether the relationship between smoking status and sleep duration varies across age groups or between sexes.
+4. Whether household smoking conditions and other tobacco-use characteristics are associated with sleep patterns.
 
-The primary research question is **comparative and associational**.
+Phase 1 summarizes cigarette consumption and menthol cigarette use descriptively. The other secondary questions remain available for later phases.
 
-We will compare sleep-duration distributions between current smokers and nonsmokers and investigate whether smoking-related variables are statistically associated with sleep patterns.
+### Research Design
 
-Because NHANES is an observational, cross-sectional survey, this study **cannot** establish that cigarette smoking causes changes in sleep duration.
+The primary research question is comparative and associational.
 
-## 3. Study Population and Unit of Observation
+The study uses observational, cross-sectional survey data. Therefore, observed differences cannot establish that cigarette smoking causes changes in sleep duration.
 
-### Study Design
-
-This project uses data from NHANES August 2021–August 2023, a cross-sectional, observational health and nutrition survey conducted by the CDC/NCHS.
+## 3. Study Population and Participant Selection
 
 ### Target Population
 
-The target population is the civilian, noninstitutionalized adult population of the United States aged 20 years and older during the survey period.
+The intended target population is the civilian, noninstitutionalized population of the United States aged 20 years and older during the survey period.
 
 ### Unit of Observation
 
-The unit of observation is an individual NHANES participant.
+The unit of observation is an individual participant. Records from the relevant questionnaire files were matched using `SEQN`, with one analytical record per participant.
 
-Each participant is identified using the unique identifier `SEQN`. The demographic, smoking, and sleep datasets will be merged using this identifier, with one row per participant in the resulting participant-level dataset.
+### Inclusion Criteria
 
-### Analytical Sample
+Participants were included in the primary analysis if they:
 
-The analytical sample will consist of eligible NHANES participants aged 20 years and older who have sufficient smoking information to determine current smoking status and valid weekday sleep-duration data.
+- Were aged 20 years or older.
+- Had sufficient information to classify smoking status.
+- Had a usable usual weekday or workday sleep-duration response.
+- Did not have a boundary-coded sleep-duration response in the primary analysis.
 
-The final sample size will be determined after inspecting, merging, and cleaning the datasets.
+### Exclusion Criteria
 
-### Preliminary Inclusion Criteria
+Participants were excluded for being younger than 20 years, having an unknown smoking classification, having an unavailable weekday sleep duration, or having a boundary-coded sleep duration.
 
-- Participants aged 20 years and older.
-- Participants eligible for the relevant smoking and sleep questionnaire items.
-- Participants whose current smoking status can be determined from the available responses.
-- Participants with valid weekday sleep-duration information for the primary analysis.
+Boundary-coded values were retained in a separate sensitivity analysis.
 
-### Preliminary Exclusion Criteria
+### Participant-Selection Results
 
-- Participants younger than 20 years.
-- Participants with missing, refused, unknown, or otherwise unusable smoking information that prevents classification.
-- Participants with missing or invalid weekday sleep-duration measurements for the primary analysis.
+| Selection Stage | Participants Remaining | Excluded |
+|---|---:|---:|
+| Original NHANES sample | 11,933 | — |
+| Age 20 years or older | 7,809 | 4,124 |
+| Known smoking status | 7,780 | 29 |
+| Available weekday sleep duration | 7,684 | 96 |
+| Final analytical sample | **7,615** | 69 |
 
-### Sampling Considerations
+All counts are unweighted.
 
-NHANES uses a complex, multistage probability sampling design. The analysis will consider the appropriate sampling weights and survey-design variables when estimating characteristics of the target population.
+The final sample consisted of:
 
-The number of participants excluded at each data-processing step will be recorded and reported in Phase 1.
+| Smoking Category | Participants |
+|---|---:|
+| Never-established smokers | 4,476 |
+| Former smokers | 2,008 |
+| Current smokers | 1,131 |
+| **Total** | **7,615** |
+
+For the primary analysis, former and never-established smokers were combined into a non-current group of 6,484 participants.
 
 ## 4. Study Variables and Measurement Scales
 
@@ -86,163 +111,192 @@ The number of participants excluded at each data-processing step will be recorde
 
 | Variable | NHANES Code | Variable Type | Measurement Scale | Role |
 |---|---|---|---|---|
-| Current cigarette smoking status | Derived from SMQ020 and SMQ040 | Categorical | Nominal | Primary explanatory variable |
-| Weekday sleep duration | SLD012 | Quantitative | Ratio | Primary response variable |
-
-The primary analysis will compare usual weekday sleep duration between current cigarette smokers and individuals who do not currently smoke cigarettes.
+| Current cigarette smoking status | Derived from `SMQ020` and `SMQ040` | Categorical | Nominal | Primary explanatory variable |
+| Weekday sleep duration | `SLD012` | Quantitative | Ratio | Primary response variable |
 
 ### 4.2 Smoking Behavior and Intensity
 
 | Variable | NHANES Code | Variable Type | Measurement Scale | Role |
 |---|---|---|---|---|
-| Lifetime cigarette smoking history | SMQ020 | Categorical | Nominal | Smoking classification |
-| Current cigarette smoking frequency | SMQ040 | Categorical | Ordinal | Smoking classification |
-| Cigarettes per smoking day | SMD650 | Quantitative (count) | Ratio | Secondary explanatory variable |
-| Number of smoking days in the past 30 days | SMD641 | Quantitative (count) | Ratio | Exploratory explanatory variable |
-| Menthol versus non-menthol cigarette use | SMD100MN | Categorical | Nominal | Exploratory explanatory variable |
+| Lifetime cigarette smoking history | `SMQ020` | Categorical | Nominal | Smoking classification |
+| Current smoking frequency | `SMQ040` | Categorical | Ordinal | Smoking classification |
+| Cigarettes per smoking day | `SMD650` | Quantitative count | Ratio | Secondary descriptive variable |
+| Smoking days in previous 30 days | `SMD641` | Quantitative count | Ratio | Future exploratory variable |
+| Menthol cigarette use | `SMD100MN` | Categorical | Nominal | Secondary descriptive variable |
 
-Smoking intensity will be investigated using the number of cigarettes smoked per smoking day. Where questionnaire eligibility and data completeness permit, smoking frequency will also be examined.
+Cigarette consumption and menthol use were summarized in Phase 1 among eligible current smokers.
 
-The number of smoking days (`SMD641`) is not collected for every adult participant. It will only be analyzed among respondents for whom this question is applicable and available.
-
-Menthol cigarette use will be compared among eligible current smokers. Its relationship with sleep duration will be treated as exploratory.
+Smoking-frequency relationships with sleep duration remain topics for later analysis.
 
 ### 4.3 Household Smoking Variables
 
 | Variable | NHANES Code | Variable Type | Measurement Scale | Role |
 |---|---|---|---|---|
-| Number of household tobacco smokers | SMD460 | Categorical (0, 1, 2+) | Ordinal | Exploratory explanatory variable |
-| Number of people smoking inside the home | SMD470 | Categorical (0, 1, 2+) | Ordinal | Exploratory explanatory variable |
+| Number of household tobacco smokers | `SMD460` | Categorical (0, 1, 2+) | Ordinal | Future exploratory variable |
+| Number smoking inside the home | `SMD470` | Categorical (0, 1, 2+) | Ordinal | Future exploratory variable |
 
-Household smoking data come from the `SMQFAM_L` questionnaire, completed by an adult reference person reporting on tobacco smoking among household members.
+These variables come from the household smoking questionnaire. They describe reported household smoking conditions rather than an individual's directly measured secondhand-smoke exposure.
 
-These variables describe household smoking conditions rather than a direct measurement of an individual's secondhand-smoke exposure.
-
-The values of 2 or more smokers are grouped into a single category. Therefore, these variables will be treated as ordinal categorical variables rather than exact counts.
-
-Responses to `SMD470` follow a questionnaire skip pattern. For households reporting no smokers in `SMD460`, the corresponding indoor-smoking category may be derived as zero where justified by the questionnaire logic.
-
-Household smoking will be considered a secondary exploratory topic, particularly for comparisons among individuals who do not currently smoke cigarettes.
+The grouped values and questionnaire skip patterns require appropriate handling before further statistical analysis.
 
 ### 4.4 Sleep Variables
 
 | Variable | NHANES Code | Variable Type | Measurement Scale | Role |
 |---|---|---|---|---|
-| Weekday sleep duration | SLD012 | Quantitative | Ratio | Primary response variable |
-| Weekend sleep duration | SLD013 | Quantitative | Ratio | Secondary response variable |
-| Weekday sleep time | SLQ300 | Time of day | Circular time | Secondary outcome |
-| Weekday wake time | SLQ310 | Time of day | Circular time | Secondary outcome |
-| Weekend sleep time | SLQ320 | Time of day | Circular time | Secondary outcome |
-| Weekend wake time | SLQ330 | Time of day | Circular time | Secondary outcome |
+| Weekday sleep duration | `SLD012` | Quantitative | Ratio | Primary response variable |
+| Weekend sleep duration | `SLD013` | Quantitative | Ratio | Future secondary response variable |
+| Weekday sleep time | `SLQ300` | Time of day | Circular time | Future secondary outcome |
+| Weekday wake time | `SLQ310` | Time of day | Circular time | Future secondary outcome |
+| Weekend sleep time | `SLQ320` | Time of day | Circular time | Future secondary outcome |
+| Weekend wake time | `SLQ330` | Time of day | Circular time | Future secondary outcome |
 
-Sleep duration is derived from self-reported sleep and wake times and rounded to the nearest half-hour.
+The primary sleep-duration measure is derived from reported usual sleep and wake times and rounded to half-hour increments.
 
-Extremely short and long sleep durations are reported as grouped categories (less than 3 hours and 14 hours or more). Their treatment in numerical summaries will be documented.
+Published boundary codes of 2 and 14 represent less than 3 hours and 14 hours or more, respectively.
 
-Sleep and wake times will be handled as clock-time variables because conventional numerical averages can be misleading near midnight.
+### 4.5 Demographic and Survey-Design Variables
 
-### 4.5 Demographic Variables
+| Variable | NHANES Code | Role |
+|---|---|---|
+| Age | `RIDAGEYR` | Eligibility and potential confounder |
+| Sex | `RIAGENDR` | Potential confounder |
+| Education | `DMDEDUC2` | Potential confounder |
+| Income-to-poverty ratio | `INDFMPIR` | Potential confounder |
+| Interview sampling weight | `WTINT2YR` | Weighted descriptive estimates |
+| Masked survey stratum | `SDMVSTRA` | Complex survey design |
+| Masked primary sampling unit | `SDMVPSU` | Complex survey design |
 
-| Variable | NHANES Code | Variable Type | Measurement Scale | Role |
-|---|---|---|---|---|
-| Age | RIDAGEYR | Quantitative | Ratio | Potential confounding variable |
-| Sex | RIAGENDR | Categorical | Nominal | Potential confounding variable |
-
-Age and sex will be used to describe the analytical sample and may be included in later statistical models.
+Demographic adjustment and survey-design-adjusted statistical inference were not performed in Phase 1.
 
 ### 4.6 Smoking Status Classification
 
-Smoking status will be derived using `SMQ020` and `SMQ040`.
+Smoking status was derived using `SMQ020` and `SMQ040`:
 
-- **Current smokers:** Smoked at least 100 cigarettes in their lifetime and currently smoke every day or some days.
-- **Former smokers:** Smoked at least 100 cigarettes in their lifetime but currently do not smoke.
-- **Never-established smokers:** Have not smoked at least 100 cigarettes in their lifetime.
+- **Current smokers:** Smoked at least 100 lifetime cigarettes and currently smoke every day or some days.
+- **Former smokers:** Smoked at least 100 lifetime cigarettes but currently do not smoke.
+- **Never-established smokers:** Have not smoked at least 100 lifetime cigarettes.
 
-The primary analysis will compare current smokers with non-current smokers. Former and never-established smokers will also be considered separately in secondary or sensitivity analyses.
+Participants whose smoking status could not be reliably classified were excluded from the primary analytical sample.
 
-Participants whose smoking status cannot be reliably classified will not be automatically assigned to the nonsmoking group.
+### 4.7 Missing Data and Analytical Scope
 
-### 4.7 Data Files and Participant Matching
+Questionnaire skip patterns were distinguished from refusals, unknown answers, and missing measurements.
 
-The project will initially use four publicly available NHANES August 2021–August 2023 files:
+Missing values in optional demographic variables did not automatically exclude participants from the main sleep comparison.
 
-- `DEMO_L.xpt` — Demographics
-- `SMQ_L.xpt` — Cigarette smoking
-- `SLQ_L.xpt` — Sleep
-- `SMQFAM_L.xpt` — Household smoking
+The smoking-intensity and menthol summaries used the broader sample of 1,183 age-eligible current smokers before the sleep-data restrictions, rather than the 1,131 current smokers in the final sleep-comparison sample.
 
-The files will be merged using the unique participant identifier `SEQN`.
+## 5. Statistical Methods and Phase 1 Findings
 
-The number of participants before and after merging will be documented. The final analytical sample will be restricted to eligible adults aged 20 years and older.
+### 5.1 Descriptive Methods
 
-### 4.8 Eligibility, Missing Data, and Analytical Scope
+Phase 1 included frequency distributions, means, medians, standard deviations, first and third quartiles, interquartile ranges, and graphical comparisons.
 
-Questionnaire eligibility and skip patterns will be checked before interpreting missing values. Responses such as "Refused" and "Don't know" will be handled separately from valid measurements.
+Four statistical visualizations were created:
 
-Secondary and exploratory analyses may use different subsets of participants because not every smoking-related question is answered by every respondent.
+1. Weekday sleep-duration boxplot by smoking status.
+2. Histogram of weekday sleep duration.
+3. Smoking-status frequency bar chart.
+4. Sleep-duration density curves by smoking status.
 
-The primary analysis will not require valid responses to every exploratory variable. This avoids unnecessarily reducing the main analytical sample.
+### 5.2 Sleep Duration Results
 
-NHANES sampling weights and survey-design variables will be selected according to the data components and population used in each analysis.
+| Statistic | Current Smokers | Non-current Smokers |
+|---|---:|---:|
+| Participants | 1,131 | 6,484 |
+| Unweighted mean (hours) | 7.56 | 7.74 |
+| Interview-weighted mean (hours) | 7.53 | 7.72 |
+| Median (hours) | 7.50 | 8.00 |
+| Standard deviation (hours) | 1.72 | 1.47 |
+| First quartile (hours) | 6.50 | 7.00 |
+| Third quartile (hours) | 8.50 | 8.50 |
+| IQR (hours) | 2.00 | 1.50 |
 
-The final decision to include exploratory variables in statistical models will depend on data availability, sample size, missingness, and interpretability.
+Current smokers reported approximately 11 minutes less average weekday sleep in the interview-weighted comparison.
 
-## 5. Preliminary Hypothesis and Anticipated Limitations
+They also showed greater variability in reported sleep duration.
 
-### 5.1 Primary Statistical Hypotheses
+These differences are descriptive and have not been subjected to formal significance testing.
 
-The primary research question investigates whether current cigarette smoking is associated with differences in usual weekday sleep duration among U.S. adults aged 20 years and older.
+### 5.3 Cigarette Consumption and Menthol Use
 
-The initial statistical hypotheses are:
+Among 1,183 age-eligible current smokers, 1,159 had valid cigarette-consumption responses.
 
-**Null hypothesis (H0):**
+The unweighted mean consumption was 11.61 cigarettes per smoking day, with a median of 10 and an IQR of 15.
 
-The population mean weekday sleep duration is equal for current smokers and non-current smokers.
+Among 1,165 current smokers with usable menthol-use responses, 456 (39.14%) reported menthol cigarettes and 709 (60.86%) reported non-menthol cigarettes.
 
-H0: μ_smokers = μ_non-smokers
+These supplementary results are unweighted.
 
-**Alternative hypothesis (H1):**
+### 5.4 Survey Sampling and Weights
+
+NHANES uses a stratified, multistage, clustered sampling design.
+
+For the final analytical sample:
+
+- All 7,615 participants had positive interview sampling weights.
+- There were 15 represented masked strata.
+- There were 30 represented stratum–PSU combinations.
+- `WTINT2YR` was used for weighted sleep means and smoking-group proportions.
+
+Design-adjusted standard errors and confidence intervals were not calculated in Phase 1.
+
+Because the analytical sample includes additional exclusions, the weighted descriptive results should not automatically be treated as definitive national estimates.
+
+### 5.5 Sensitivity Analyses
+
+Two sensitivity analyses were completed.
+
+**Boundary-coded sleep values:** Including 69 observations coded as less than 3 hours or 14 hours or more increased the sample to 7,684 adults. The direction of the mean sleep-duration comparison remained unchanged.
+
+**Top-coded cigarette consumption:** Excluding two responses recorded as 95 or more cigarettes per smoking day reduced the unweighted mean from 11.614 to 11.470 cigarettes.
+
+These analyses assessed the effect of specific data-handling assumptions, not every possible source of bias.
+
+## 6. Research Hypotheses
+
+### Null Hypothesis (H0)
+
+The population mean weekday sleep duration is equal between current smokers and non-current smokers.
+
+H0: μ_current = μ_non-current
+
+### Alternative Hypothesis (H1)
 
 The population mean weekday sleep duration differs between current smokers and non-current smokers.
 
-H1: μ_smokers ≠ μ_non-smokers
+H1: μ_current ≠ μ_non-current
 
-These hypotheses are two-sided because the analysis will allow for differences in either direction.
+These hypotheses are two-sided.
 
-### 5.2 Preliminary Research Expectation
+**Phase 1 did not test these hypotheses.** Formal statistical inference remains a potential task for subsequent phases.
 
-Current cigarette smokers may report shorter average weekday sleep duration than individuals who do not currently smoke.
+## 7. Study Limitations
 
-We will also explore whether smoking intensity, smoking frequency, menthol cigarette use, and household smoking conditions are associated with differences in sleep duration or sleep schedules.
+The project has several limitations:
 
-These are preliminary expectations and research directions, not established findings. Formal hypothesis testing will be conducted in a later phase.
+- **Observational design:** The results cannot establish causal relationships or temporal order.
+- **Self-reported information:** Sleep duration and smoking behavior may contain reporting errors.
+- **Potential confounding:** Age, sex, socioeconomic circumstances, employment patterns, health conditions, and other variables may influence both smoking and sleep.
+- **Missing data and exclusions:** Complete-case selection may introduce bias.
+- **Sleep-duration coding:** Boundary-coded values do not provide exact durations.
+- **Smoking classification:** Combining former and never-established smokers may conceal differences between these groups.
+- **Complex survey design:** Phase 1 did not calculate survey-design-adjusted confidence intervals or perform statistical significance tests.
 
-### 5.3 Anticipated Limitations
+The observed difference in sleep duration should therefore be interpreted as descriptive rather than causal.
 
-**1. Observational and Cross-Sectional Design**
+## 8. Project Outputs and Next Steps
 
-NHANES is an observational, cross-sectional survey. The study can identify statistical associations, but it cannot determine whether smoking causes changes in sleep duration. It also does not establish the temporal order of smoking behavior and sleep patterns.
+### Completed Phase 1 Outputs
 
-**2. Self-Reported Measurements**
+- Analysis notebook: `notebooks/data_exploration.ipynb`
+- Four statistical figures in `figures/`
+- Descriptive tables in `reports/tables/`
+- Completed Phase 1 Markdown report and PDF in `reports/phase1/`
+- Repository documentation in `README.md` and `PROJECT_CARD.md`
 
-Smoking behavior and sleep schedules are based on participant responses. Recall errors, reporting inaccuracies, and differences in personal interpretation may affect the measurements.
+### Potential Next Steps
 
-**3. Potential Confounding**
+Later phases may investigate adjusted associations using regression models, formal hypothesis testing, age- or sex-specific comparisons, and appropriate methods for NHANES complex survey inference.
 
-Age, sex, occupation, stress, socioeconomic circumstances, health conditions, and other lifestyle characteristics may be associated with both smoking and sleep duration. Not all potential confounders may be available or fully controlled for in the analysis.
-
-**4. Missing Data and Questionnaire Eligibility**
-
-Some smoking-related questions are only asked of eligible participants. Missing responses may result from questionnaire skip patterns, refusal, nonresponse, or other reasons. Secondary analyses involving smoking intensity, menthol use, or household smoking may therefore include fewer participants than the primary analysis.
-
-**5. Limitations of Sleep Measurements**
-
-Usual sleep duration and reported sleep schedules do not directly measure overall sleep quality. Sleep duration is derived from reported bedtimes and wake times and includes grouped values at the extremes, which may affect statistical summaries.
-
-### 5.4 Interpretation of Results
-
-The analysis will distinguish between observed sample differences and statistical inference about the target population.
-
-Appropriate NHANES survey weights and design variables will be considered when estimating population characteristics and conducting inferential analyses.
-
-Any identified association will be interpreted cautiously, without claiming a causal relationship between smoking and sleep.
+The primary Phase 1 findings and detailed methodology are documented in the final Phase 1 report.
