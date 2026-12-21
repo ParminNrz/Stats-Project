@@ -10,7 +10,7 @@
 
 **Study Period:** August 2021–August 2023
 
-**Project Status:** Phase 1 — Descriptive analysis completed
+**Project Status:** Phases 1 to 3 analyzed locally. The Phase 3 survey methods are documented for course review.
 
 **Primary Research Question:** Do current cigarette smokers report different average weekday sleep durations than adults who do not currently smoke?
 
@@ -50,6 +50,8 @@ The broader project may investigate:
 4. Whether household smoking conditions and other tobacco-use characteristics are associated with sleep patterns.
 
 Phase 1 summarizes cigarette consumption and menthol cigarette use descriptively. The other secondary questions remain available for later phases.
+
+After Phase 1, the project added a secondary comparison of the share reporting fewer than seven hours of weekday sleep. The original two-sided question about average hours remains primary. Differences throughout use current minus non-current.
 
 ### Research Design
 
@@ -269,7 +271,7 @@ H1: μ_current ≠ μ_non-current
 
 These hypotheses are two-sided.
 
-**Phase 1 did not test these hypotheses.** Formal statistical inference remains a potential task for subsequent phases.
+**Phase 1 did not test these hypotheses.** The Phase 3 notebook records the test plan before the inferential calculations and identifies the earlier descriptive results.
 
 ## 7. Study Limitations
 
@@ -289,14 +291,19 @@ The observed difference in sleep duration should therefore be interpreted as des
 
 ### Completed Phase 1 Outputs
 
-- Analysis notebook: `notebooks/data_exploration.ipynb`
-- Four statistical figures in `figures/`
-- Descriptive tables in `reports/tables/`
-- Completed Phase 1 Markdown report and PDF in `reports/phase1/`
-- Repository documentation in `README.md` and `PROJECT_CARD.md`
+- [Data exploration notebook](notebooks/01_data_exploration.ipynb)
+- [Four descriptive figures](figures/phase1/) and [two summary tables](reports/tables/phase1/)
+- [Phase 1 report](reports/phase1/phase1.pdf) and [editable source](reports/phase1/Phase_1.md)
+- [Project overview and run instructions](README.md)
+
+### Phase 2 and Phase 3 results
+
+The [probability notebook](notebooks/02_probability.ipynb) and [report](reports/phase2/phase2.pdf) compare raw and weighted short-sleep rates and explore probability models. The within-smoker covariance uses 1,110 complete pairs. The broader 1,159-person intensity sample is used for the bootstrap.
+
+The [inference notebook](notebooks/03_inference.ipynb) and [report](reports/phase3/phase3.pdf) use interview weights and masked strata and PSUs. The weighted mean difference was −10.99 minutes (95% CI −20.50 to −1.49). The exploratory short-sleep gap was +8.68 percentage points (95% CI +3.93 to +13.43). The joint three-category comparison did not reject equality at 0.05. These estimates are unadjusted for potential confounders.
 
 ### Potential Next Steps
 
-Later phases may investigate adjusted associations using regression models, formal hypothesis testing, age- or sex-specific comparisons, and appropriate methods for NHANES complex survey inference.
+Later phases may investigate adjusted associations using regression models, age- or sex-specific comparisons and sensitivity to alternative definitions.
 
 The primary Phase 1 findings and detailed methodology are documented in the final Phase 1 report.

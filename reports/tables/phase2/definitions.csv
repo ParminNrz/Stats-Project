@@ -1,0 +1,9 @@
+symbol,source,rule,unit,valid_codes,missing,sample
+C,"SMQ020, SMQ040",Lifetime 1 and now 1 or 2,0/1,"1 and 1,2",Unclassified excluded,Main
+N,"SMQ020, SMQ040",Lifetime 2 or lifetime 1 and now 3,0/1,2 or (1 and 3),Skip allowed for lifetime 2,Main
+X,SLD012,Weekday or workday duration,hours,3 to 13.5 by 0.5,Exclude missing and range codes,Main
+S,SLD012,X < 7,0/1,"1 below 7, else 0",Missing stays missing,Main
+S sensitivity,SLD012,Under 7 including code 2,0/1,"As S plus 2 = yes, 14 = no",Missing excluded,Recorded sleep
+K,SLD012,Sum of 25 short-sleep indicators,adults,0 to 25,Complete groups only,Shuffled main sample
+Age band,RIDAGEYR,"20-39, 40-59 or 60+",years,20 or older,Age needed for eligibility,Main
+Y,SMD650,Cigarettes per smoking day,cigarettes,1 or fewer through 95 or more,"Exclude missing, 777, 999",Main current with valid count

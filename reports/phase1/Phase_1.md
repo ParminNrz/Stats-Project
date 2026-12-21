@@ -15,6 +15,8 @@ The primary research question is: **Do current cigarette smokers report differen
 
 The analysis also examines the distribution and variability of sleep duration within these groups. As a secondary descriptive objective, we summarize cigarette consumption and menthol cigarette use among current smokers.
 
+The same adults answered both questionnaires in one survey cycle. Comparing their group means therefore answers the descriptive question without requiring follow-up over time.
+
 The first phase of the project focuses on data preparation, participant selection, descriptive statistics, visualizations, and comparisons of weighted and unweighted results. Because the data are observational and the measurements are self-reported, the findings are interpreted as descriptive associations rather than evidence of causation.
 ## 2. Data Sources and Variables
 The analysis uses publicly available data from the National Health and Nutrition Examination Survey (NHANES), August 2021–August 2023, conducted by the National Center for Health Statistics (NCHS), part of the U.S. Centers for Disease Control and Prevention (CDC). NHANES collects demographic and health-related information through interviews and examinations.
@@ -50,6 +52,8 @@ The published value `2` represents less than 3 hours of sleep, while `14` repres
 
 ### Additional Variables
 
+The two-group and three-category smoking classifications are nominal. Sleep duration is quantitative, recorded in half-hours. Cigarettes per smoking day is a discrete count with grouped endpoints.
+
 The analysis also considered `SMD650`, the reported number of cigarettes smoked per smoking day during the previous 30 days, and `SMD100MN`, an indicator of usual menthol cigarette use.
 
 Demographic variables included age (`RIDAGEYR`), sex (`RIAGENDR`), education (`DMDEDUC2`), and family income-to-poverty ratio (`INDFMPIR`). Survey-design variables included the interview sampling weight (`WTINT2YR`), masked stratum (`SDMVSTRA`), and masked primary sampling unit (`SDMVPSU`).
@@ -76,6 +80,8 @@ The final analytical sample contained **7,615 adults**, comprising 1,131 current
 |---|---:|---:|
 | Original NHANES sample | 11,933 | — |
 | Age 20 years or older | 7,809 | 4,124 |
+| Matched to the smoking questionnaire | 7,809 | 0 |
+| Matched to the sleep questionnaire | 7,809 | 0 |
 | Known smoking status | 7,780 | 29 |
 | Available weekday sleep duration | 7,684 | 96 |
 | Primary analytical sample | **7,615** | 69 |
@@ -83,6 +89,8 @@ The final analytical sample contained **7,615 adults**, comprising 1,131 current
 All counts in this table are unweighted. The exclusions were applied in sequence to avoid double-counting participants.
 
 ### Data Cleaning Decisions
+
+All three core files had unique, nonmissing identifiers. No adult had an unexpected smoking follow-up pattern. All recorded sleep values were either published boundary codes or half-hour values between 3 and 13.5. An unexpected value would trigger a check against the original record and codebook before any exclusion or recoding.
 
 Responses coded as refused or "Don't know" were not treated as valid smoking-status categories. Questionnaire skip patterns were distinguished from actual nonresponse, so structurally missing answers to follow-up questions were not automatically treated as data-quality errors.
 
@@ -156,7 +164,9 @@ Current smokers reported slightly shorter usual weekday or workday sleep duratio
 | Third quartile (Q3) | 8.50 | 8.50 |
 | Interquartile range (IQR) | 2.00 | 1.50 |
 
-The unweighted mean difference between non-current and current smokers was 0.18 hours, equivalent to approximately 10.8 minutes. The corresponding difference between the rounded weighted means was 0.19 hours, or approximately 11.4 minutes.
+The mean answers the average-hours question directly. Calculating 60 times the unrounded difference (current minus non-current) gave −11.10 minutes unweighted and −10.99 minutes with interview weights.
+
+The standard deviation measures spread in hours. The median is less sensitive to extreme values. Q1 and Q3 bound the middle half, and their difference measures spread with less influence from the tails. These summaries help describe rounded sleep times when the most extreme responses are only available as ranges.
 
 The median weekday sleep duration was 7.5 hours among current smokers and 8.0 hours among non-current smokers.
 
@@ -184,7 +194,7 @@ Among 1,183 adults classified as current smokers before the sleep-data restricti
 | Minimum recorded value | 1 |
 | Maximum recorded value | 95 (top-coded) |
 
-The mean was higher than the median, consistent with a distribution containing relatively high cigarette-consumption values.
+The upper tail pulls the mean above the median. The median and IQR help describe typical consumption when a few high counts strongly influence the mean. Code 1 includes one or fewer cigarettes and code 95 includes 95 or more.
 
 Among respondents with valid cigarette counts, 293 (25.28%) reported smoking at least 20 cigarettes per smoking day, while 69 (5.95%) reported at least 30. The latter group contributed 19.93% of the sum of recorded cigarette counts, showing that relatively high consumption values have a disproportionate influence on the arithmetic mean.
 
@@ -204,7 +214,7 @@ The following four visualizations summarize the distribution of smoking status a
 
 ### 6.1 Weekday Sleep Duration by Smoking Status — Boxplot
 
-![Boxplot comparing weekday sleep duration between current and non-current smokers](../../figures/sleep_duration_boxplot.png)
+![Boxplot comparing weekday sleep duration between current and non-current smokers](../../figures/phase1/sleep_duration_boxplot.png)
 
 **Figure 1.** Boxplot of usual weekday or workday sleep duration by smoking status (unweighted; n = 7,615). The center line of each box represents the median, the box covers the interquartile range, and points beyond the whiskers indicate potential outliers under the standard 1.5 × IQR rule.
 
@@ -212,7 +222,7 @@ Current smokers have a lower median sleep duration (7.5 hours) than non-current 
 
 ### 6.2 Distribution of Weekday Sleep Duration — Histogram
 
-![Histogram of usual weekday sleep duration](../../figures/sleep_duration_histogram.png)
+![Histogram of usual weekday sleep duration](../../figures/phase1/sleep_duration_histogram.png)
 
 **Figure 2.** Histogram of usual weekday or workday sleep duration among adults in the final analytical sample (unweighted; n = 7,615). Bars represent participant counts at reported sleep durations.
 
@@ -220,7 +230,7 @@ Sleep duration is concentrated around 7–9 hours, with the largest number of pa
 
 ### 6.3 Smoking-Status Distribution — Bar Chart
 
-![Bar chart showing participant counts for smoking-status categories](../../figures/smoking_status_frequency.png)
+![Bar chart showing participant counts for smoking-status categories](../../figures/phase1/smoking_status_frequency.png)
 
 **Figure 3.** Distribution of smoking-status categories in the final analytical sample (unweighted; n = 7,615).
 
@@ -228,7 +238,7 @@ Never-established smokers form the largest group (4,476 participants; 58.78%), f
 
 ### 6.4 Sleep Duration Distributions by Smoking Status — Density Plot
 
-![Density curves comparing weekday sleep duration between current and non-current smokers](../../figures/sleep_duration_density_by_smoking.png)
+![Density curves comparing weekday sleep duration between current and non-current smokers](../../figures/phase1/sleep_duration_density_by_smoking.png)
 
 **Figure 4.** Kernel density estimates of weekday or workday sleep duration for current and non-current smokers (unweighted; n = 7,615). Each group is normalized separately to allow comparison of distribution shapes despite unequal sample sizes.
 
@@ -252,9 +262,9 @@ A sensitivity analysis retained these participants, using the published values o
 | Current smokers | 1,131 | 7.56 | 1,152 | 7.53 |
 | Non-current smokers | 6,484 | 7.74 | 6,532 | 7.75 |
 
-The unweighted difference in mean sleep duration between non-current and current smokers increased from approximately 0.18 hours (10.8 minutes) to 0.22 hours (13.2 minutes).
+The unweighted mean difference (current minus non-current) changed from −11.10 to −13.46 minutes when we included the boundary categories.
 
-The corresponding interview-weighted means in the sensitivity sample were 7.526 hours for current smokers and 7.733 hours for non-current smokers, a difference of 0.207 hours (approximately 12.4 minutes).
+The corresponding interview-weighted means were 7.526 hours for current smokers and 7.733 for non-current smokers. Using the full precision of both means, the gap changed from −10.99 to −12.41 minutes.
 
 These results were similar to the primary weighted means of 7.53 and 7.72 hours, respectively. Therefore, including the boundary-coded observations did not change the direction of the observed association.
 

@@ -14,8 +14,14 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Raw NHANES datasets
-data/
+/data/*
+!/data/README.md
 *.xpt
+
+# Local review archives and temporary analysis runs
+/dist/
+/tmp/
+/Stats-Phases-*.zip
 
 # Environment and local configuration
 .env
