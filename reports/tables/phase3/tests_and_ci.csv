@@ -1,0 +1,4 @@
+outcome,groups,n,group_n,unit,method,estimate,se,df,confidence,lower,upper,null,statistic,df_num,p_value,alpha,decision
+SLD012,Current minus non-current,7615,1131 / 6484,minutes,Taylor two-sided t,-10.991668833382366,4.459789185952148,15,0.95,-20.497484467072475,-1.4858531996922597,difference = 0,-2.4646162352258556,-,0.026275440561573493,0.05,Reject
+short_sleep,Current minus non-current,7615,1131 / 6484,percentage points,Taylor two-sided t,8.681135186747364,2.229576735164572,15,0.95,3.9289048677901883,13.43336550570454,difference = 0,3.893624762866294,-,0.001439832118604125,0.05,Reject
+SLD012,Current / former / never-established,7615,1131 / 2008 / 4476,F,Survey Wald F,-,-,15,-,-,-,all three means equal,3.052195427370161,2.0,0.07724818463607133,0.05,Insufficient evidence to reject

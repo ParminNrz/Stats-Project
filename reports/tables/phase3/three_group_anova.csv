@@ -1,0 +1,2 @@
+outcome,factor,method,groups,group_n,n,null,alternative,wald_chi2,df_num,df_den,F,p_value,alpha,decision
+Mean weekday sleep (hours),Smoking status,Survey Wald F (one-way ANOVA equivalent),Current / former / never-established,1131 / 2008 / 4476,7615,all three means equal,at least one mean differs,6.104390854740322,2,15,3.052195427370161,0.07724818463607133,0.05,Insufficient evidence to reject

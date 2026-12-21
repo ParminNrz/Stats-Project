@@ -1,0 +1,3 @@
+method,resampling_unit,lower,upper,se,width,quantity,domain,n,estimate,confidence
+Taylor t,None (linearization),10.565469735240425,12.495502469865668,0.4527512130526091,1.930032734625243,WTINT2YR mean cigarettes per smoking day,Current adults with valid SMD650 before sleep restrictions,1159,11.530486102553047,0.95
+Rao-Wu PSU percentile,PSU within stratum,10.646842585842627,12.37312162238815,0.45194776483622323,1.726279036545522,WTINT2YR mean cigarettes per smoking day,Current adults with valid SMD650 before sleep restrictions,1159,11.530486102553047,0.95

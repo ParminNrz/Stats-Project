@@ -1,0 +1,3 @@
+group,Sleep >= 7 hours,Sleep < 7 hours
+Non-current smoker,0.6888929099641301,0.1675244971743998
+Current smoker,0.10303168750681017,0.040550905354659994
